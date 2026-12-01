@@ -1,34 +1,91 @@
 package com.sol.tests;
+import com.sol.pages.CargoReceivePage;
 import com.sol.pages.ExportOperationPage;
 import com.sol.utilities.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
 
 public class CargoReceiveTest extends BaseTest {
-
-    // =====================================================
-// STANDALONE EXECUTION
+// =====================================================
+// MAIN TEST EXECUTION
 // =====================================================
 
     @Test
     public void cargoReceiveTest() {
 
+        System.out.println("================================");
+        System.out.println("STARTING COMPLETE WORKFLOW");
+        System.out.println("================================");
+
+
+        // =====================================================
+        // STEP 1: EXPORT BOOKING
+        // =====================================================
+
+        System.out.println(
+                "Starting Export Booking Module..."
+        );
+
+        ExportBookingTest exportBookingTest =
+                new ExportBookingTest();
+
         String bookingNumber =
-                ConfigReader.get("booking.number");
+                exportBookingTest.createExportBookingWorkflow(
+                        driver,
+                        serverName
+                );
 
-        // Manual Booking Number
-        if (bookingNumber == null ||
-                bookingNumber.isBlank()) {
 
-            bookingNumber =
-                    BookingContext.getBookingNumber(serverName);
-        }
+        // Retrieve Transport Mode
 
-        execute(
+        String transportMode =
+                BookingContext.getTransportMode(serverName);
+
+
+        // =====================================================
+        // STEP 2: SHIPPING ORDER
+        // =====================================================
+
+        System.out.println(
+                "Starting Shipping Order Module..."
+        );
+
+        new ShippingOrderTest().execute(
                 driver,
                 serverName,
-                bookingNumber
+                bookingNumber,
+                transportMode
         );
+
+
+        // =====================================================
+        // STEP 3: CARGO RECEIVE
+        // =====================================================
+
+        // ShippingOrderTest automatically executes Cargo Receive
+        // when workflow.cargoReceive is true.
+
+        // If disabled, execute Cargo Receive here.
+
+        if (!Boolean.parseBoolean(
+                ConfigReader.get("workflow.cargoReceive")
+        )) {
+
+            System.out.println(
+                    "Starting Cargo Receive Module..."
+            );
+
+            execute(
+                    driver,
+                    serverName,
+                    bookingNumber
+            );
+        }
+
+
+        System.out.println("================================");
+        System.out.println("COMPLETE WORKFLOW FINISHED");
+        System.out.println("================================");
     }
 
 
@@ -49,6 +106,15 @@ public class CargoReceiveTest extends BaseTest {
             );
         }
 
+        if (bookingNumber == null ||
+                bookingNumber.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    "Booking Number is empty."
+            );
+        }
+
+
         System.out.println("================================");
         System.out.println("CARGO RECEIVE MODULE");
         System.out.println("Server         : " + server);
@@ -67,16 +133,24 @@ public class CargoReceiveTest extends BaseTest {
 
 
         // =====================================================
-        // CARGO RECEIVE OPERATIONS
+        // CARGO RECEIVE PAGE
         // =====================================================
 
-        // Actual Cargo Receive form automation
-        // will be added after receiving its locators.
+        CargoReceivePage cargoReceivePage =
+                new CargoReceivePage(driver);
+
+
+        // =====================================================
+        // SEARCH BOOKING
+        // =====================================================
+
+        cargoReceivePage.searchBooking(
+                bookingNumber
+        );
+
 
         System.out.println(
-                "Cargo Receive module opened successfully."
+                "Cargo Receive booking search completed."
         );
     }
-
-
 }

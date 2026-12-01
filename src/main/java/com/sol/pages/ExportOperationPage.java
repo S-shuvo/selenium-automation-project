@@ -1,50 +1,117 @@
 package com.sol.pages;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class ExportOperationPage extends com.sol.pages.BasePage {
+public class ExportOperationPage extends BasePage {
+// =====================================================
+// CONSTRUCTOR
+// =====================================================
 
-    public ExportOperationPage(WebDriver driver){
+    public ExportOperationPage(WebDriver driver) {
+
         super(driver);
     }
 
-    //Export Operation Menu
-    private By exportOperationMenu = By.xpath("//h3[@id='menu_18']");
+
+// =====================================================
+// EXPORT OPERATION MENU
+// =====================================================
+
+    private final By exportOperationMenu =
+            By.xpath("//h3[@id='menu_18']");
 
 
-    //Export Booking SubMenu
-    private By exportBookingMenu = By.xpath("//a[normalize-space()='Export Booking']");
+// =====================================================
+// EXPORT BOOKING SUBMENU
+// =====================================================
 
-    public void openExportBooking(){
-        //Click Export Operation
-        wait.until(ExpectedConditions.elementToBeClickable(exportOperationMenu)).click();
-        System.out.println("Opening Export Booking module...");
+    private final By exportBookingMenu =
+            By.xpath("//a[normalize-space()='Export Booking']");
 
-        //Click Export Booking
-        wait.until(ExpectedConditions.elementToBeClickable(exportBookingMenu)).click();
-        System.out.println("Opening Export Booking page...");
+
+// =====================================================
+// OPEN EXPORT BOOKING
+// =====================================================
+
+    public void openExportBooking() {
+
+        // Click Export Operation
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        exportOperationMenu
+                )
+        ).click();
+
+        System.out.println(
+                "Opening Export Booking module..."
+        );
+
+
+        // Click Export Booking
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        exportBookingMenu
+                )
+        ).click();
+
+        System.out.println(
+                "Opening Export Booking page..."
+        );
     }
 
-    //Click Shipping Order SubMenu
-    private By shippingOrderMenu = By.xpath("//a[normalize-space()='Create Shipping Order']");
 
-    public void openShippingOrder(){
+// =====================================================
+// SHIPPING ORDER SUBMENU
+// =====================================================
 
-        //Click Create Shipping Order
-        wait.until(ExpectedConditions.elementToBeClickable(shippingOrderMenu)).click();
-        System.out.println("Opening Shipping Order page...");
+    private final By shippingOrderMenu =
+            By.xpath("//a[normalize-space()='Create Shipping Order']");
+
+
+// =====================================================
+// OPEN SHIPPING ORDER
+// =====================================================
+
+    public void openShippingOrder() {
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        shippingOrderMenu
+                )
+        ).click();
+
+        System.out.println(
+                "Opening Shipping Order page..."
+        );
     }
 
-    //Click Cargo receive Submenu
-    private By cargoReceiveMenu =  By.xpath("//a[normalize-space()='Create Cargo']");
 
-    public void openCargoReceive(){
+// =====================================================
+// CARGO RECEIVE SUBMENU
+// =====================================================
 
-        //Click Cargo Receive
-        wait.until(ExpectedConditions.elementToBeClickable(cargoReceiveMenu)).click();
-        System.out.println("Opening Cargo Receive module...");
+    private final By cargoReceiveMenu =
+            By.xpath("//a[normalize-space()='Create Cargo']");
+
+
+// =====================================================
+// OPEN CARGO RECEIVE
+// =====================================================
+
+    public void openCargoReceive() {
+
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        cargoReceiveMenu
+                )
+        ).click();
+
+        System.out.println(
+                "Opening Cargo Receive module..."
+        );
     }
 
 }

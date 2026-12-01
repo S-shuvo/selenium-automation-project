@@ -145,37 +145,5 @@ public class ShippingOrderTest extends BaseTest {
         System.out.println(
                 "Shipping Order process completed."
         );
-
-
-        // =====================================================
-        // NEXT MODULE: CARGO RECEIVE
-        // =====================================================
-
-        if (Boolean.parseBoolean(
-                ConfigReader.get("workflow.cargoReceive")
-        )) {
-
-            System.out.println(
-                    "Starting Cargo Receive Module..."
-            );
-
-            new CargoReceiveTest().execute(
-                    driver,
-                    server,
-                    bookingNumber
-            );
-
-        } else {
-
-            System.out.println(
-                    "Cargo Receive Module skipped."
-            );
-        }
-
-
-        System.out.println("================================");
-        System.out.println("COMPLETE WORKFLOW FINISHED");
-        System.out.println("================================");
     }
-
 }

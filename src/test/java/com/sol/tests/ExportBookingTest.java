@@ -2,13 +2,12 @@ package com.sol.tests;
 import com.sol.pages.ExportBookingDetailsPage;
 import com.sol.pages.ExportBookingPage;
 import com.sol.pages.ExportOperationPage;
-import com.sol.utilities.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
 
 public class ExportBookingTest extends BaseTest {
-
     private ExportBookingPage exportBookingPage;
+
     private String bookingNumber;
     private String transportMode;
 
